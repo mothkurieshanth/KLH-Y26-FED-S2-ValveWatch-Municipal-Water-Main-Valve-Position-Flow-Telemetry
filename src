@@ -1,0 +1,124 @@
+
+#define FLOW_SENSOR 27
+#define VALVE_SENSOR 34
+#define PRESSURE_SENSOR 35
+
+#define BUZZER 25
+#define GREEN_LED 18
+#define RED_LED 19
+
+volatile int pulseCount = 0;
+
+float flowRate = 0.0;
+float totalLitres = 0.0;
+float pressure = 0.0;
+
+int valvePosition = 0;
+
+unsigned long previousTime = 0;
+
+const float calibrationFactor = 7.5;
+
+// Flow sensor interrupt
+void IRAM_ATTR pulseCounter() {
+  pulseCount++;
+}
+
+void setup() {
+  Serial.begin(115200);
+
+  pinMode(FLOW_SENSOR, INPUT_PULLUP);
+  pinMode(VALVE_SENSOR, INPUT);
+  pinMode(PRESSURE_SENSOR, INPUT);
+
+  pinMode(BUZZER, OUTPUT);
+  pinMode(GREEN_LED, OUTPUT);
+  pinMode(RED_LED, OUTPUT);
+
+  attachInterrupt(
+    digitalPinToInterrupt(FLOW_SENSOR),
+    pulseCounter,
+    FALLING
+  );
+
+  Serial.println("================================");
+  Serial.println(" VALVEWATCH SYSTEM STARTED");
+  Serial.println(" Municipal Water Monitoring");
+  Serial.println("================================");
+
+  previousTime = millis();
+}
+
+void loop() {
+
+  // Read valve position
+  int valveValue = analogRead(VALVE_SENSOR);
+
+  valvePosition = map(valveValue, 0, 4095, 0, 100);
+
+  // Read pressure sensor
+  int pressureValue = analogRead(PRESSURE_SENSOR);
+
+  // Example calibration: adjust according to sensor
+  float voltage = pressureValue * (3.3 / 4095.0);
+
+  pressure = voltage * 3.0;
+
+  // Calculate flow every second
+  unsigned long currentTime = millis();
+
+  if (currentTime - previousTime >= 1000) {
+
+    noInterrupts();
+    int pulses = pulseCount;
+    pulseCount = 0;
+    interrupts();
+
+    flowRate = pulses / calibrationFactor;
+
+    totalLitres += flowRate / 60.0;
+
+    previousTime = currentTime;
+
+    // Display data
+    Serial.println("\n--- VALVEWATCH TELEMETRY ---");
+
+    Serial.print("Valve Position: ");
+    Serial.print(valvePosition);
+    Serial.println("%");
+
+    Serial.print("Water Flow Rate: ");
+    Serial.print(flowRate);
+    Serial.println(" L/min");
+
+    Serial.print("Water Pressure: ");
+    Serial.print(pressure);
+    Serial.println(" bar");
+
+    Serial.print("Total Water Flow: ");
+    Serial.print(totalLitres);
+    Serial.println(" Litres");
+
+    // Abnormal condition detection
+    if (pressure < 0.5 ||
+        pressure > 8.0 ||
+        flowRate > 30 ||
+        valvePosition < 0 ||
+        valvePosition > 100) {
+
+      digitalWrite(RED_LED, HIGH);
+      digitalWrite(GREEN_LED, LOW);
+      digitalWrite(BUZZER, HIGH);
+
+      Serial.println("WARNING: ABNORMAL CONDITION!");
+
+    } else {
+
+      digitalWrite(RED_LED, LOW);
+      digitalWrite(GREEN_LED, HIGH);
+      digitalWrite(BUZZER, LOW);
+
+      Serial.println("STATUS: NORMAL");
+    }
+  }
+}
