@@ -1,7 +1,29 @@
 # ValveWatch-Municipal-Water-Main-Valve-Position-Flow-Telemetry
+# Group Members:
 M.Eshanth-26220030131
 Ram Charam-2620030151
 Shiva Sai-2620030
+# Hardware Components:
+1. ESP32 Development Board (Microcontroller)
+2. Valve Position Sensor (Rotary Encoder / Magnetic Angle Sensor)
+3. Water Flow Sensor / Flow Meter
+4. Water Pressure Sensor (Pressure Transducer)
+5. LoRaWAN / NB-IoT / 4G Communication Module
+6. GPS Module (Optional)
+7. RTC Module (Real-Time Clock)
+8. MicroSD Card Module (Data Storage)
+9. Rechargeable Lithium Battery
+10. Solar Panel (Optional)
+11. Solar Charge Controller (Optional)
+12. DC-DC Buck Converter (Voltage Regulator)
+13. RS485 Communication Module (MAX485)
+14. Signal Conditioning Circuit
+15. PCB (Printed Circuit Board)
+16. Waterproof IP67/IP68 Enclosure
+17. Waterproof Cable Glands and Connectors
+18. Wireless Communication Antenna
+19. Battery Voltage Monitoring Circuit
+20. Connecting Wires and Terminal Blocks
 ## **Abstract**
 
 **Project Title: ValveWatch – Municipal Water Main Valve Position & Flow Telemetry**
