@@ -1,7 +1,7 @@
 # ValveWatch-Municipal-Water-Main-Valve-Position-Flow-Telemetry
 # Group Members:
 M.Eshanth-26220030131
-Ram Charam-2620030151
+Ram Charan-2620030151
 Shiva Sai-2620030194
 Charan-2620030
 # Hardware Components:
