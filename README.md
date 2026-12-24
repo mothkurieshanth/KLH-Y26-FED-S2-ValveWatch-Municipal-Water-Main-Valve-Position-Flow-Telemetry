@@ -1,4 +1,4 @@
-# KLH-Y26-FED-S2-ValveWatch-Municipal-Water-Main-Valve-Position-Flow-Telemetry
+# ValveWatch-Municipal-Water-Main-Valve-Position-Flow-Telemetry
 ## **Abstract**
 
 **Project Title: ValveWatch – Municipal Water Main Valve Position & Flow Telemetry**
