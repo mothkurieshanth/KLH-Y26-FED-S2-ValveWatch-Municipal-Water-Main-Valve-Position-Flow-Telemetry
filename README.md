@@ -3,7 +3,7 @@
 M.Eshanth-26220030131
 Ram Charan-2620030151
 Shiva Sai-2620030194
-Charan-2620030
+Charan-2620030247
 # Hardware Components:
 1. ESP32 Development Board (Microcontroller)
 2. Valve Position Sensor (Rotary Encoder / Magnetic Angle Sensor)
